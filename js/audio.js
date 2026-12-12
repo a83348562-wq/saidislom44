@@ -1,0 +1,5 @@
+const Sound={c:null,vol:.6,mus:.3,beat:0,init(){if(this.c)return this.c.resume();const C=window.AudioContext||window.webkitAudioContext;if(C)this.c=new C()},
+tone(f,d=.1,type='square',v=.2,to=f){if(!this.c||v*this.vol<=0)return;const c=this.c,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v*this.vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start();o.stop(t+d)},
+hit(){this.tone(160,.15,'square',.3,40)},laser(){this.tone(900,.2,'sawtooth',.15,200)},boom(){this.tone(90,.6,'sawtooth',.4,25)},step(){this.tone(70,.05,'triangle',.15,40)},
+win(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>this.tone(f,.25,'triangle',.25),i*140))},lose(){[392,311,233].forEach((f,i)=>setTimeout(()=>this.tone(f,.35,'triangle',.25),i*200))},
+music(t){if(t<this.beat||!this.c||!this.mus||!this.vol)return;this.beat=t+.3;const n=[55,55,82,55,65,55,98,73][(t/.3|0)%8];this.tone(n,.25,'sawtooth',.12*this.mus/this.vol)}};
